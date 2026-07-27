@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摇身一变西虹市首富 - 限时花光10亿元</title>
+<style>
+  :root {
+    --gold: #f0c060;
+    --gold-dark: #c89630;
+    --gold-light: #ffe8b0;
+    --red-bright: #e74c3c;
+    --gold-tier: #ffd700;
+    --silver: #c0c0c0;
+    --bronze: #cd7f32;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #0a0010 0%, #1a0a00 30%, #0d0000 60%, #0a0010 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bg-particles {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+  .game-container {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 520px;
+    margin: 0 16px;
+    background: linear-gradient(180deg, rgba(30,15,5,0.95) 0%, rgba(20,8,2,0.98) 100%);
+    border: 2px solid rgba(240,192,96,0.3);
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 0 60px rgba(240,192,96,0.1), 0 20px 60px rgba(0,0,0,0.5);
+    min-height: 600px;
+  }
+  .game-header { text-align: center; margin-bottom: 12px; }
+  .game-title {
+    font-size: 28px; font-weight: 900;
+    background: linear-gradient(180deg, #ffe08a 0%, #c89630 50%, #8b6914 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    line-height: 1.3;
+  }
+  .game-subtitle {
+    font-size: 13px; color: rgba(240,192,96,0.6);
+    margin-top: 4px; letter-spacing: 4px;
+  }
+  .level-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #c89630, #8b6914);
+    color: #fff; font-size: 13px; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    margin-top: 8px; letter-spacing: 2px;
+  }
+  .total-progress-wrap { margin-bottom: 10px; }
+  .total-progress-bar {
+    width: 100%; height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px; overflow: hidden;
+  }
+  .total-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b6914, #c89630, #f0c060);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+  .total-progress-text {
+    font-size: 10px; color: rgba(240,192,96,0.4);
+    text-align: right; margin-top: 2px;
+  }
+  .stats-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  .stat-card {
+    flex: 1; background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(240,192,96,0.15);
+    border-radius: 14px; padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-label {
+    font-size: 11px; color: rgba(240,192,96,0.5);
+    letter-spacing: 1px; margin-bottom: 2px;
+  }
+  .stat-value {
+    font-size: 20px; font-weight: 800; color: var(--gold-light);
+    font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  }
+  .stat-value.danger {
+    color: var(--red-bright);
+    animation: pulse 0.5s ease-in-out infinite;
+  }
+  .stat-value.success { color: #2ecc71; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .timer-card { position: relative; overflow: hidden; }
+  .timer-card.urgent {
+    border-color: rgba(231,76,60,0.6) !important;
+    animation: shake 0.5s ease-in-out infinite;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-bar {
+    width: 100%; height: 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #c89630, #f0c060, #ffe08a);
+    border-radius: 10px;
+    transition: width 0.15s ease-out;
+    box-shadow: 0 0 10px rgba(240,192,96,0.4);
+  }
+  .progress-text {
+    font-size: 11px; color: rgba(240,192,96,0.5);
+    text-align: right; margin-top: 4px;
+  }
+  .item-grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 8px;
+  }
+  @media (max-width: 380px) {
+    .item-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .game-container { padding: 16px 12px; }
+    .game-title { font-size: 22px; }
+    .stat-value { font-size: 16px; }
+    .item-card { min-height: 80px; padding: 10px 6px; }
+    .item-emoji { font-size: 24px; }
+    .item-name { font-size: 11px; }
+    .item-price { font-size: 14px; }
+  }
+
+  /* ── Item cards — uniform style, no glow, subtle tier hints only via price color ── */
+  .item-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(40,20,8,0.9), rgba(20,8,2,0.95));
+    border: 2px solid rgba(240,192,96,0.18);
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    overflow: hidden;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .item-card:active {
+    transform: scale(0.92);
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(240,192,96,0.3);
+  }
+  .item-card.bought {
+    animation: buyAnim 0.3s ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes buyAnim {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); border-color: var(--gold); box-shadow: 0 0 30px rgba(240,192,96,0.6); }
+    100% { transform: scale(0.8); opacity: 0; }
+  }
+  .item-card.spawn { animation: spawnAnim 0.25s ease-out; }
+  @keyframes spawnAnim {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .item-emoji { font-size: 28px; line-height: 1; }
+  .item-name {
+    font-size: 12px; color: rgba(245,230,211,0.75);
+    font-weight: 600; line-height: 1.2;
+  }
+  .item-price {
+    font-size: 16px; font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+
+  /* Tier variations — subtle, price-color only, no borders or glow */
+  .item-card.tier-diamond .item-price { color: #ffe08a; }
+  .item-card.tier-gold    .item-price { color: #ffd966; }
+  .item-card.tier-silver  .item-price { color: #c8c8c8; }
+  .item-card.tier-bronze  .item-price { color: #b89050; font-size: 14px; }
+
+  /* Fly number & coins */
+  .fly-number {
+    position: fixed; pointer-events: none; z-index: 100;
+    font-weight: 900; font-size: 20px;
+    color: var(--gold);
+    animation: flyUp 0.8s ease-out forwards;
+    text-shadow: 0 0 10px rgba(240,192,96,0.5);
+  }
+  @keyframes flyUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-80px) scale(1.4); opacity: 0; }
+  }
+  .coin-particle {
+    position: fixed; pointer-events: none; z-index: 99;
+    font-size: 18px;
+    animation: coinBurst 0.6s ease-out forwards;
+  }
+  @keyframes coinBurst {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+  }
+  .shake { animation: screenShake 0.3s ease-out; }
+  @keyframes screenShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  /* Overlay */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 50;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .overlay-card {
+    background: linear-gradient(180deg, #1a0a00, #0d0000);
+    border: 2px solid rgba(240,192,96,0.4);
+    border-radius: 24px;
+    padding: 32px 24px;
+    text-align: center;
+    max-width: 420px; width: 90%;
+    box-shadow: 0 0 80px rgba(240,192,96,0.15);
+  }
+  .overlay-icon { font-size: 60px; margin-bottom: 16px; }
+  .overlay-title {
+    font-size: 26px; font-weight: 900;
+    background: linear-gradient(180deg, #ffe08a, #c89630);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .overlay-subtitle {
+    font-size: 14px; color: rgba(245,230,211,0.7);
+    margin-bottom: 20px; line-height: 1.6;
+  }
+  .overlay-stats {
+    display: flex; gap: 12px; justify-content: center;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .overlay-stat {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(240,192,96,0.2);
+    border-radius: 12px; padding: 12px 16px;
+    min-width: 80px;
+  }
+  .overlay-stat-val {
+    font-size: 24px; font-weight: 900; color: var(--gold-light);
+  }
+  .overlay-stat-lbl {
+    font-size: 11px; color: rgba(240,192,96,0.5);
+    margin-top: 2px;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #c89630, #8b6914);
+    color: #fff; font-size: 16px; font-weight: 800;
+    padding: 14px 36px; border-radius: 30px;
+    border: none; cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(200,150,48,0.3);
+    text-decoration: none;
+    margin: 6px;
+    font-family: inherit;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(200,150,48,0.5);
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid rgba(240,192,96,0.4);
+    color: var(--gold-light);
+    box-shadow: none;
+  }
+  .btn-outline:hover {
+    background: rgba(240,192,96,0.08);
+    box-shadow: 0 0 20px rgba(240,192,96,0.15);
+  }
+  .btn-sm { font-size: 13px; padding: 10px 24px; letter-spacing: 1px; }
+  .victory .overlay-title {
+    font-size: 30px;
+    background: linear-gradient(180deg, #ffe08a, #ff6b6b, #c89630);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .total-time-display {
+    font-size: 48px; font-weight: 900;
+    color: var(--gold);
+    font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+    text-shadow: 0 0 30px rgba(240,192,96,0.5);
+    letter-spacing: 2px;
+  }
+  .confetti {
+    position: fixed; pointer-events: none; z-index: 60;
+    width: 10px; height: 10px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .tip-text {
+    font-size: 12px; color: rgba(240,192,96,0.3);
+    text-align: center; margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-particles" id="bgParticles"></div>
+
+<div class="game-container" id="gameContainer">
+  <div class="game-header">
+    <div class="game-title">摇身一变西虹市首富</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+  <div class="game-subtitle" style="margin-top:0;">— 限时花光10亿元挑战 —</div>
+  <button id="muteBtn" style="background:none;border:1px solid rgba(240,192,96,0.3);color:rgba(240,192,96,0.7);font-size:16px;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;"
+  onmouseover="this.style.background='rgba(240,192,96,0.1)'" onmouseout="this.style.background='none'"
+  onclick="var m=toggleMute();this.textContent=m?'🔇':'🔊';">🔊</button>
+</div>
+    <div class="level-badge" id="levelBadge">准备挑战</div>
+  </div>
+
+  <div class="total-progress-wrap">
+    <div class="total-progress-bar">
+      <div class="total-progress-fill" id="totalProgressFill" style="width:0%"></div>
+    </div>
+    <div class="total-progress-text" id="totalProgressText">总进度 0% · 累计已花 ¥0</div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">🎯 目标金额</div>
+      <div class="stat-value" id="targetAmount">¥--</div>
+    </div>
+    <div class="stat-card timer-card" id="timerCard">
+      <div class="stat-label">⏱ 剩余时间</div>
+      <div class="stat-value" id="timeLeft">--s</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">💰 还需花掉</div>
+      <div class="stat-value" id="remainingAmt">¥--</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-text" id="progressText">已花 0%</div>
+  </div>
+
+  <div class="item-grid" id="itemGrid"></div>
+
+  <div class="tip-text" id="tipText">💡 手速决定成败，快速点击购买商品！</div>
+</div>
+
+<div id="overlayContainer"></div>
+
+<script>
+(function(){
+
+const $ = id => document.getElementById(id);
+const gameContainer = $('gameContainer');
+const itemGrid = $('itemGrid');
+const levelBadge = $('levelBadge');
+const targetAmountEl = $('targetAmount');
+const timeLeftEl = $('timeLeft');
+const remainingAmtEl = $('remainingAmt');
+const timerCard = $('timerCard');
+const progressFill = $('progressFill');
+const progressText = $('progressText');
+const totalProgressFill = $('totalProgressFill');
+const totalProgressText = $('totalProgressText');
+const overlayContainer = $('overlayContainer');
+const tipText = $('tipText');
+const bgParticles = $('bgParticles');
+
+// ═══════════════════════════════════════════
+// AUDIO — BGM + purchase "ding" sound
+// ═══════════════════════════════════════════
+let audioCtx = null;
+let muted = false;
+let bgmNodes = [];      // active BGM oscillators
+let bgmTimer = null;    // BGM scheduler interval
+
+function initAudio() {
+  if (audioCtx) {
+    if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+    return;
+  }
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  } catch(e) { audioCtx = null; }
+}
+
+// Helper: play a single tone, return nodes so they can be tracked
+function playTone(type, freq, gainVal, startTime, duration, dest) {
+  if (!audioCtx || muted) return null;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, startTime);
+  gain.gain.setValueAtTime(gainVal, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+  const target = dest || audioCtx.destination;
+  osc.connect(gain);
+  gain.connect(target);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.01);
+  return { osc, gain };
+}
+
+// Helper: play a chord (multiple tones at once)
+function playChord(type, freqs, gainVal, startTime, duration, dest) {
+  return freqs.map(f => playTone(type, f, gainVal, startTime, duration, dest)).filter(Boolean);
+}
+
+// ── BGM: joyful comedy nouveau-riche — jazz brass + piano + bouncing bass + coin sparkle ──
+function buildBgmMelody() {
+  const LOOP = 3.2;  // 4 bars
+  const seq = [];
+
+  // Walking bass line (triangle, low) — steady bouncing rhythm
+  const bassLine = [
+    130.8, 164.8, 196.0, 220.0,  261.6, 220.0, 196.0, 164.8,
+    130.8, 164.8, 196.0, 220.0,  261.6, 220.0, 196.0, 164.8,
+  ];
+  bassLine.forEach((f, i) => {
+    seq.push({ time: i * 0.2, freq: f, type: 'triangle', gain: 0.06, dur: 0.18 });
+  });
+
+  // Brass stabs (sawtooth, mid) — jazzy bright melody
+  const brassLine = [
+    329.6, 392.0, 523.3, 0,  440.0, 392.0, 329.6, 0,
+    329.6, 392.0, 523.3, 0,  440.0, 587.3, 523.3, 0,
+  ];
+  brassLine.forEach((f, i) => {
+    if (f > 0) seq.push({ time: i * 0.4, freq: f, type: 'sawtooth', gain: 0.035, dur: 0.25 });
+  });
+
+  // Piano chords (sine, short) — light and bouncy
+  const chords = [
+    [261.6, 329.6, 392.0], [349.2, 440.0, 523.3],
+    [392.0, 493.9, 587.3], [261.6, 329.6, 392.0],
+  ];
+  chords.forEach((chord, i) => {
+    chord.forEach(f => {
+      seq.push({ time: i * 0.8, freq: f, type: 'sine', gain: 0.03, dur: 0.3 });
+    });
+  });
+
+  // Coin sparkles (very high, very short) — scattered like glittering gold
+  const sparkleTimes = [0.08,0.3,0.55,0.78,1.05,1.35,1.6,1.85,2.1,2.35,2.6,2.85,3.05];
+  sparkleTimes.forEach(t => {
+    seq.push({ time: t, freq: 1200 + Math.random() * 2000, type: 'sine', gain: 0.04, dur: 0.06 });
+  });
+
+  return { loop: LOOP, seq };
+}
+
+function bgmStart() {
+  initAudio();
+  if (!audioCtx || muted) return;
+  bgmStop();
+
+  const { loop, seq } = buildBgmMelody();
+
+  function scheduleLoop() {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+    seq.forEach(note => {
+      const t = now + note.time;
+      const nodes = playTone(note.type, note.freq, note.gain, t, note.dur);
+      if (nodes) bgmNodes.push(nodes);
+    });
+    bgmNodes = bgmNodes.filter(n => {
+      try { return n.osc && n.osc.playbackState !== 'finished'; } catch(e) { return false; }
+    });
+  }
+
+  scheduleLoop();
+  bgmTimer = setInterval(() => {
+    scheduleLoop();
+    bgmNodes = bgmNodes.filter(n => {
+      try { return n.osc && n.osc.playbackState !== 'finished'; } catch(e) { return false; }
+    });
+  }, loop * 1000);
+}
+
+function bgmStop() {
+  if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+  bgmNodes.forEach(n => { try { n.osc.stop(); } catch(e) {} });
+  bgmNodes = [];
+}
+
+// ── Purchase "ding": crisp coin deduction — short, bright, happy ──
+function playCoinSound(price) {
+  initAudio();
+  if (!audioCtx || muted) return;
+  const now = audioCtx.currentTime;
+
+  // Main "ding" — bright bell-like tone
+  const osc1 = audioCtx.createOscillator();
+  const gain1 = audioCtx.createGain();
+  osc1.type = 'sine';
+  const f1 = 1400 + Math.random() * 200;
+  osc1.frequency.setValueAtTime(f1, now);
+  osc1.frequency.exponentialRampToValueAtTime(f1 * 0.7, now + 0.08);
+  gain1.gain.setValueAtTime(0, now);
+  gain1.gain.linearRampToValueAtTime(0.2, now + 0.004);
+  gain1.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
+  gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+  osc1.connect(gain1);
+  gain1.connect(audioCtx.destination);
+  osc1.start(now);
+  osc1.stop(now + 0.18);
+
+  // Overtone for extra brilliance
+  const osc2 = audioCtx.createOscillator();
+  const gain2 = audioCtx.createGain();
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(f1 * 2.3, now);
+  osc2.frequency.exponentialRampToValueAtTime(f1 * 1.5, now + 0.05);
+  gain2.gain.setValueAtTime(0, now);
+  gain2.gain.linearRampToValueAtTime(0.08, now + 0.003);
+  gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+  osc2.connect(gain2);
+  gain2.connect(audioCtx.destination);
+  osc2.start(now);
+  osc2.stop(now + 0.1);
+
+  // Big purchase: second "cha-ching" delayed echo
+  if (price >= 50000) {
+    const t2 = now + 0.12;
+    const osc3 = audioCtx.createOscillator();
+    const gain3 = audioCtx.createGain();
+    osc3.type = 'sine';
+    osc3.frequency.setValueAtTime(1800, t2);
+    osc3.frequency.exponentialRampToValueAtTime(1200, t2 + 0.06);
+    gain3.gain.setValueAtTime(0, t2);
+    gain3.gain.linearRampToValueAtTime(0.13, t2 + 0.003);
+    gain3.gain.exponentialRampToValueAtTime(0.001, t2 + 0.12);
+    osc3.connect(gain3);
+    gain3.connect(audioCtx.destination);
+    osc3.start(t2);
+    osc3.stop(t2 + 0.14);
+  }
+}
+
+// ── Mute toggle ──
+function toggleMute() {
+  muted = !muted;
+  if (muted) { bgmStop(); } else { bgmStart(); }
+  return muted;
+}
+
+function startBgmIfNeeded() {
+  if (!muted && !bgmTimer) bgmStart();
+}
+
+// ── Fail sound: comedic awkward moment — low brass, funny drums, wah-wah ──
+function playFailSound() {
+  initAudio();
+  if (!audioCtx || muted) return;
+  const now = audioCtx.currentTime;
+
+  // Low brass "wah-wah" — descending trombone-like
+  const brass = audioCtx.createOscillator();
+  const brassGain = audioCtx.createGain();
+  brass.type = 'sawtooth';
+  brass.frequency.setValueAtTime(280, now);
+  brass.frequency.exponentialRampToValueAtTime(180, now + 0.2);
+  brass.frequency.exponentialRampToValueAtTime(120, now + 0.45);
+  brassGain.gain.setValueAtTime(0.08, now);
+  brassGain.gain.exponentialRampToValueAtTime(0.05, now + 0.15);
+  brassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+  brass.connect(brassGain);
+  brassGain.connect(audioCtx.destination);
+  brass.start(now);
+  brass.stop(now + 0.55);
+
+  // Funny drum — two quick "boink" hits
+  [0.15, 0.35].forEach((delay, i) => {
+    const drum = audioCtx.createOscillator();
+    const drumGain = audioCtx.createGain();
+    drum.type = 'triangle';
+    drum.frequency.setValueAtTime(150, now + delay);
+    drum.frequency.exponentialRampToValueAtTime(40, now + delay + 0.12);
+    drumGain.gain.setValueAtTime(0.12, now + delay);
+    drumGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.14);
+    drum.connect(drumGain);
+    drumGain.connect(audioCtx.destination);
+    drum.start(now + delay);
+    drum.stop(now + delay + 0.16);
+  });
+
+  // Squeaky "failure" accent
+  const squeak = audioCtx.createOscillator();
+  const squeakGain = audioCtx.createGain();
+  squeak.type = 'sine';
+  squeak.frequency.setValueAtTime(600, now + 0.2);
+  squeak.frequency.exponentialRampToValueAtTime(200, now + 0.45);
+  squeakGain.gain.setValueAtTime(0.05, now + 0.2);
+  squeakGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+  squeak.connect(squeakGain);
+  squeakGain.connect(audioCtx.destination);
+  squeak.start(now + 0.2);
+  squeak.stop(now + 0.55);
+}
+
+// ── Level win: victory fanfare — gold sparkle, trumpet fanfare, coin rain ──
+function playLevelWinSound() {
+  initAudio();
+  if (!audioCtx || muted) return;
+  const now = audioCtx.currentTime;
+
+  // Trumpet fanfare: ascending arpeggio (C-E-G-C)
+  const fanfare = [523.3, 659.3, 784.0, 1046.5];
+  fanfare.forEach((f, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(f, now + i * 0.1);
+    gain.gain.setValueAtTime(0.09, now + i * 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.1);
+    osc.stop(now + i * 0.1 + 0.3);
+  });
+
+  // Gold sparkle shimmer
+  for (let i = 0; i < 8; i++) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    const freq = 1500 + Math.random() * 2500;
+    osc.frequency.setValueAtTime(freq, now + 0.2 + i * 0.06);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.5, now + 0.28 + i * 0.06);
+    gain.gain.setValueAtTime(0.05, now + 0.2 + i * 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32 + i * 0.06);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + 0.2 + i * 0.06);
+    osc.stop(now + 0.35 + i * 0.06);
+  }
+
+  // Coin rain cascade
+  for (let i = 0; i < 5; i++) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    const freq = 800 + Math.random() * 1200;
+    osc.frequency.setValueAtTime(freq, now + 0.4 + i * 0.08);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.6, now + 0.5 + i * 0.08);
+    gain.gain.setValueAtTime(0.06, now + 0.4 + i * 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55 + i * 0.08);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + 0.4 + i * 0.08);
+    osc.stop(now + 0.6 + i * 0.08);
+  }
+}
+
+// ── Game win: grand victory — extended fanfare, bigger celebration ──
+function playGameWinSound() {
+  initAudio();
+  if (!audioCtx || muted) return;
+  const now = audioCtx.currentTime;
+
+  // Extended fanfare: two ascending phrases
+  const phrase1 = [523.3, 659.3, 784.0, 1046.5];  // C-E-G-C
+  const phrase2 = [784.0, 1046.5, 1318.5, 1568.0]; // G-C-E-G (higher)
+  [...phrase1, ...phrase2].forEach((f, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(f, now + i * 0.1);
+    gain.gain.setValueAtTime(0.08, now + i * 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.3);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.1);
+    osc.stop(now + i * 0.1 + 0.35);
+  });
+
+  // Big gold sparkle — more shimmer
+  for (let i = 0; i < 16; i++) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    const freq = 1800 + Math.random() * 3000;
+    osc.frequency.setValueAtTime(freq, now + 0.3 + i * 0.05);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.4, now + 0.38 + i * 0.05);
+    gain.gain.setValueAtTime(0.05, now + 0.3 + i * 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42 + i * 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + 0.3 + i * 0.05);
+    osc.stop(now + 0.45 + i * 0.05);
+  }
+
+  // Coin rain — more coins
+  for (let i = 0; i < 10; i++) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    const freq = 900 + Math.random() * 1500;
+    osc.frequency.setValueAtTime(freq, now + 0.5 + i * 0.06);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.5, now + 0.6 + i * 0.06);
+    gain.gain.setValueAtTime(0.06, now + 0.5 + i * 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62 + i * 0.06);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + 0.5 + i * 0.06);
+    osc.stop(now + 0.65 + i * 0.06);
+  }
+
+  // Deep bass "grand" thump
+  [0, 0.45, 0.9].forEach(delay => {
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'triangle';
+    bass.frequency.setValueAtTime(80, now + delay);
+    bass.frequency.exponentialRampToValueAtTime(30, now + delay + 0.3);
+    bassGain.gain.setValueAtTime(0.1, now + delay);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.35);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now + delay);
+    bass.stop(now + delay + 0.4);
+  });
+}
+
+
+// ═══════════════════════════════════════════
+// ITEM POOLS
+// ═══════════════════════════════════════════
+
+// Common items — all ≤ ¥5,000, used in every level, evenly distributed
+const COMMON_ITEMS = [
+  { name: '路边烤串',   emoji: '🍢', price: 100 },
+  { name: '奶茶一杯',   emoji: '🧋', price: 200 },
+  { name: '电影票',     emoji: '🎬', price: 350 },
+  { name: '游戏皮肤',   emoji: '🎮', price: 500 },
+  { name: '盲盒套装',   emoji: '🎁', price: 600 },
+  { name: '火锅双人餐', emoji: '🫕', price: 800 },
+  { name: '名牌T恤',    emoji: '👕', price: 900 },
+  { name: '健身年卡',   emoji: '💪', price: 1200 },
+  { name: '演唱会票',   emoji: '🎵', price: 1500 },
+  { name: '五星酒店',   emoji: '🏨', price: 1800 },
+  { name: '品牌包包',   emoji: '👜', price: 2000 },
+  { name: '高端耳机',   emoji: '🎧', price: 2500 },
+  { name: '纯银餐具',   emoji: '🍴', price: 3000 },
+  { name: '电动滑板车', emoji: '🛴', price: 3500 },
+  { name: '限量球鞋',   emoji: '👟', price: 4000 },
+  { name: '金项链',     emoji: '📿', price: 4500 },
+  { name: '笔记本电脑', emoji: '💻', price: 5000 },
+];
+
+// Level-specific premium items — 4 per level, max price ≤ target/9
+const PREMIUM_POOLS = [
+  // Level 1: target ¥100,000  → max ¥11,111
+  [
+    { name: '纯金雕像',     emoji: '🗿', price: 5000 },
+    { name: '古董茶壶',     emoji: '🫖', price: 7000 },
+    { name: '名牌腕表',     emoji: '⌚', price: 9000 },
+    { name: '钻石耳钉',     emoji: '💎', price: 11000 },
+  ],
+  // Level 2: target ¥900,000  → max ¥100,000
+  [
+    { name: '金条一根',     emoji: '🟨', price: 20000 },
+    { name: '摩托车',       emoji: '🏍️', price: 40000 },
+    { name: '三角钢琴',     emoji: '🎹', price: 65000 },
+    { name: '小岛度假周',   emoji: '🏝️', price: 100000 },
+  ],
+  // Level 3: target ¥9,000,000  → max ¥1,000,000
+  [
+    { name: '豪华跑车',     emoji: '🏎️', price: 200000 },
+    { name: '钻石项链',     emoji: '💎', price: 400000 },
+    { name: '海景别墅首付', emoji: '🏡', price: 650000 },
+    { name: '私人游艇',     emoji: '🛥️', price: 1000000 },
+  ],
+  // Level 4: target ¥90,000,000  → max ¥10,000,000
+  [
+    { name: '私人飞机',     emoji: '✈️', price: 2000000 },
+    { name: '私人岛屿',     emoji: '🏝️', price: 4000000 },
+    { name: '豪华游轮',     emoji: '🛳️', price: 6500000 },
+    { name: '足球俱乐部',   emoji: '⚽', price: 10000000 },
+  ],
+  // Level 5: target ¥900,000,000  → max ¥100,000,000
+  [
+    { name: '顶级豪宅',     emoji: '🏰', price: 20000000 },
+    { name: '艺术博物馆',   emoji: '🏛️', price: 40000000 },
+    { name: '卫星发射',     emoji: '🛰️', price: 65000000 },
+    { name: '月球地产',     emoji: '🌕', price: 100000000 },
+  ],
+];
+
+function getRandomCommonItem() {
+  return COMMON_ITEMS[Math.floor(Math.random() * COMMON_ITEMS.length)];
+}
+
+function getRandomPremiumItem(levelIndex) {
+  const pool = PREMIUM_POOLS[levelIndex];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function isPremium(item, levelIndex) {
+  return PREMIUM_POOLS[levelIndex].some(p => p.name === item.name && p.price === item.price);
+}
+
+function getItemTier(item, levelIndex) {
+  if (isPremium(item, levelIndex)) return 'diamond';
+  const sorted = [...COMMON_ITEMS].sort((a,b) => a.price - b.price);
+  const idx = sorted.findIndex(i => i.price === item.price && i.name === item.name);
+  const pct = (idx + 1) / sorted.length;
+  if (pct >= 0.75) return 'gold';
+  if (pct >= 0.40) return 'silver';
+  return 'bronze';
+}
+
+// ═══════════════════════════════════════════
+// LEVEL DEFINITIONS — 5 levels sum to exactly 10亿, 10 seconds each
+// ═══════════════════════════════════════════
+const LEVELS = [
+  { name:'第一关 · 初出茅庐', target:100000,     timeLimit:10, desc:'花光10万元！' },
+  { name:'第二关 · 小试牛刀', target:900000,     timeLimit:10, desc:'花光90万元！' },
+  { name:'第三关 · 财大气粗', target:9000000,    timeLimit:10, desc:'花光900万元！' },
+  { name:'第四关 · 挥金如土', target:90000000,   timeLimit:10, desc:'花光9000万元！' },
+  { name:'第五关 · 终极挑战', target:900000000,  timeLimit:10, desc:'花光9亿元！' },
+];
+const GRAND_TOTAL = 1000000000;
+const GRID_COLS = 3;
+const GRID_SIZE = 9;
+
+// ═══════════════════════════════════════════
+// GAME STATE
+// ═══════════════════════════════════════════
+let state = {
+  currentLevel: -1,
+  remainingAmount: 0,
+  timeLeft: 0,
+  timerInterval: null,
+  gameStartTime: null,
+  levelStartTime: null,
+  isPlaying: false,
+  totalRetries: 0,
+  accumulatedSpent: 0,
+};
+
+// ═══════════════════════════════════════════
+// FORMATTING
+// ═══════════════════════════════════════════
+function formatNum(n) {
+  if (n >= 1e8) {
+    const v = n / 1e8;
+    return (v === Math.floor(v) ? v.toFixed(0) : v.toFixed(2)) + '亿';
+  }
+  if (n >= 1e4) {
+    const v = n / 1e4;
+    return (v === Math.floor(v) ? v.toFixed(0) : v.toFixed(1)) + '万';
+  }
+  return n.toLocaleString('zh-CN');
+}
+
+function formatTimeShort(totalSec) {
+  const m = Math.floor(totalSec / 60);
+  const s = Math.floor(totalSec % 60);
+  const ms = Math.floor((totalSec % 1) * 100);
+  if (m > 0) return `${m}'${String(s).padStart(2,'0')}"${String(ms).padStart(2,'0')}`;
+  return `${s}"${String(ms).padStart(2,'0')}`;
+}
+
+// ═══════════════════════════════════════════
+// VISUAL EFFECTS
+// ═══════════════════════════════════════════
+function spawnFlyNumber(x, y, amount) {
+  const el = document.createElement('div');
+  el.className = 'fly-number';
+  el.textContent = '-¥' + formatNum(amount);
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 800);
+}
+
+function spawnCoinParticles(x, y, count) {
+  const coins = ['🪙','💰','🪙','✨','💸','🪙'];
+  for (let i = 0; i < Math.min(count, 10); i++) {
+    const el = document.createElement('div');
+    el.className = 'coin-particle';
+    el.textContent = coins[i % coins.length];
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+    el.style.setProperty('--dy', (Math.random() * -100 - 30) + 'px');
+    el.style.animationDelay = (i * 0.03) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 700);
+  }
+}
+
+function shakeScreen() {
+  gameContainer.classList.add('shake');
+  setTimeout(() => gameContainer.classList.remove('shake'), 300);
+}
+
+function spawnConfetti(count) {
+  const colors = ['#ffd700','#ff6b6b','#b8e6ff','#2ecc71','#f0c060','#e74c3c','#ff9ff3','#54a0ff'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + '%';
+    el.style.top = -(Math.random() * 40) + 'px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (6 + Math.random() * 14) + 'px';
+    el.style.height = (6 + Math.random() * 14) + 'px';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    el.style.animationDuration = (2 + Math.random() * 4) + 's';
+    el.style.animationDelay = Math.random() * 0.8 + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+}
+
+// ═══════════════════════════════════════════
+// BACKGROUND PARTICLES
+// ═══════════════════════════════════════════
+function initBgParticles() {
+  bgParticles.innerHTML = '';
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (4 + Math.random() * 8) + 's';
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.width = (2 + Math.random() * 4) + 'px';
+    p.style.height = p.style.width;
+    bgParticles.appendChild(p);
+  }
+}
+
+// ═══════════════════════════════════════════
+// ITEM RENDERING
+// ═══════════════════════════════════════════
+function createItemElement(item, levelIndex) {
+  const card = document.createElement('div');
+  card.className = 'item-card tier-' + getItemTier(item, levelIndex) + ' spawn';
+  card.innerHTML = `
+    <div class="item-emoji">${item.emoji}</div>
+    <div class="item-name">${item.name}</div>
+    <div class="item-price">¥${formatNum(item.price)}</div>
+  `;
+  card.dataset.price = item.price;
+  card.dataset.name  = item.name;
+  card.dataset.isPremium = isPremium(item, levelIndex) ? '1' : '0';
+  card.addEventListener('click', function(e) { onBuyItem(card, e); });
+  return card;
+}
+
+function countPremiums() {
+  return itemGrid.querySelectorAll('[data-is-premium="1"]').length;
+}
+
+function renderItems() {
+  itemGrid.innerHTML = '';
+  itemGrid.style.gridTemplateColumns = `repeat(${GRID_COLS}, 1fr)`;
+
+  // Initial grid: randomly pick from full combined pool, but ensure 2–4 premium items
+  const allItems = [...COMMON_ITEMS, ...PREMIUM_POOLS[state.currentLevel]];
+  // Shuffle and pick 9
+  const shuffled = [...allItems].sort(() => Math.random() - 0.5);
+
+  // Ensure at least 2 and at most 4 premium items
+  const premiumItems = shuffled.filter(i => isPremium(i, state.currentLevel));
+  const commonItems = shuffled.filter(i => !isPremium(i, state.currentLevel));
+
+  const result = [];
+  // Pick 2–4 premiums randomly
+  const premiumCount = 2 + Math.floor(Math.random() * 3); // 2, 3, or 4
+  for (let i = 0; i < Math.min(premiumCount, premiumItems.length); i++) {
+    result.push(premiumItems[i]);
+  }
+  // Fill rest with common items
+  for (let i = 0; i < GRID_SIZE - result.length && i < commonItems.length; i++) {
+    result.push(commonItems[i]);
+  }
+  // If still short, pad with random items
+  while (result.length < GRID_SIZE) {
+    result.push(allItems[Math.floor(Math.random() * allItems.length)]);
+  }
+
+  // Shuffle positions so premiums aren't clustered
+  const finalItems = [...result].sort(() => Math.random() - 0.5);
+
+  for (const item of finalItems) {
+    itemGrid.appendChild(createItemElement(item, state.currentLevel));
+  }
+}
+
+function replaceItem(card) {
+  const currentPremiums = countPremiums();
+  const wasPremium = card.dataset.isPremium === '1';
+  const effectiveCount = wasPremium ? currentPremiums - 1 : currentPremiums;
+
+  let newItem;
+  if (effectiveCount < 2) {
+    // Too few premiums — force a premium item
+    newItem = getRandomPremiumItem(state.currentLevel);
+  } else if (effectiveCount > 4) {
+    // Too many premiums — force a common item
+    newItem = getRandomCommonItem();
+  } else {
+    // Random: 40% premium, 60% common — keeps things unpredictable
+    newItem = Math.random() < 0.4
+      ? getRandomPremiumItem(state.currentLevel)
+      : getRandomCommonItem();
+  }
+
+  card.parentNode.replaceChild(createItemElement(newItem, state.currentLevel), card);
+}
+
+// ═══════════════════════════════════════════
+// BUY HANDLER
+// ═══════════════════════════════════════════
+function onBuyItem(card, event) {
+  if (!state.isPlaying) return;
+  const price = parseInt(card.dataset.price);
+  if (isNaN(price)) return;
+  if (card.classList.contains('bought')) return;
+  card.classList.add('bought');
+
+  state.remainingAmount = Math.max(0, state.remainingAmount - price);
+
+  playCoinSound(price);
+
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  spawnFlyNumber(cx, cy, price);
+  spawnCoinParticles(cx, cy, Math.min(10, Math.max(2, Math.floor(Math.log10(price)))));
+
+  if (price >= 50000) shakeScreen();
+
+  updateUI();
+  setTimeout(() => replaceItem(card), 250);
+
+  if (state.remainingAmount <= 0) levelComplete();
+}
+
+// ═══════════════════════════════════════════
+// UI UPDATE
+// ═══════════════════════════════════════════
+function updateUI() {
+  const level = LEVELS[state.currentLevel];
+  remainingAmtEl.textContent = '¥' + formatNum(state.remainingAmount);
+
+  const spentPercent = ((level.target - state.remainingAmount) / level.target) * 100;
+  progressFill.style.width = Math.min(100, spentPercent) + '%';
+  progressText.textContent = '已花 ' + Math.min(100, Math.floor(spentPercent)) + '%';
+
+  const levelSpent = level.target - state.remainingAmount;
+  const totalSpent = state.accumulatedSpent + levelSpent;
+  const totalPct = (totalSpent / GRAND_TOTAL) * 100;
+  totalProgressFill.style.width = Math.min(100, totalPct) + '%';
+  totalProgressText.textContent =
+    '总进度 ' + Math.floor(Math.min(100, totalPct)) + '% · 累计已花 ¥' + formatNum(totalSpent);
+
+  if (state.remainingAmount <= 0) {
+    remainingAmtEl.classList.add('success');
+    remainingAmtEl.classList.remove('danger');
+  } else if (state.timeLeft < 3) {
+    remainingAmtEl.classList.add('danger');
+    remainingAmtEl.classList.remove('success');
+  } else {
+    remainingAmtEl.classList.remove('danger', 'success');
+  }
+}
+
+// ═══════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════
+function updateTimer() {
+  state.timeLeft -= 0.1;
+  if (state.timeLeft < 0) state.timeLeft = 0;
+  timeLeftEl.textContent = state.timeLeft.toFixed(1) + 's';
+
+  if (state.timeLeft < 3) {
+    timerCard.classList.add('urgent');
+    timeLeftEl.classList.add('danger');
+  } else {
+    timerCard.classList.remove('urgent');
+    timeLeftEl.classList.remove('danger');
+  }
+
+  if (state.timeLeft <= 0) levelFail();
+}
+
+function startTimer() {
+  state.timeLeft = LEVELS[state.currentLevel].timeLimit;
+  timeLeftEl.textContent = state.timeLeft.toFixed(1) + 's';
+  timerCard.classList.remove('urgent');
+  timeLeftEl.classList.remove('danger');
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(updateTimer, 100);
+}
+
+function stopTimer() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+}
+
+// ═══════════════════════════════════════════
+// LEVEL LIFECYCLE
+// ═══════════════════════════════════════════
+function startLevel(levelIndex) {
+  state.currentLevel = levelIndex;
+  state.isPlaying = true;
+  const level = LEVELS[levelIndex];
+  state.remainingAmount = level.target;
+  state.levelStartTime = Date.now();
+
+  levelBadge.textContent = level.name;
+  targetAmountEl.textContent = '¥' + formatNum(level.target);
+  remainingAmtEl.textContent = '¥' + formatNum(level.target);
+  remainingAmtEl.classList.remove('danger', 'success');
+  progressFill.style.width = '0%';
+  progressText.textContent = '已花 0%';
+  tipText.textContent = '💡 手速决定成败，快速点击购买商品！';
+
+  overlayContainer.innerHTML = '';
+  renderItems();
+  startTimer();
+  updateUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function levelComplete() {
+  stopTimer();
+  playLevelWinSound();
+  state.isPlaying = false;
+  const level = LEVELS[state.currentLevel];
+  state.accumulatedSpent += level.target;
+  spawnConfetti(40);
+
+  if (state.currentLevel >= LEVELS.length - 1) {
+    setTimeout(gameComplete, 600);
+    return;
+  }
+
+  const timeUsed = level.timeLimit - state.timeLeft;
+  const totalSec = (Date.now() - state.gameStartTime) / 1000;
+  overlayContainer.innerHTML = `
+    <div class="overlay">
+      <div class="overlay-card">
+        <div class="overlay-icon">🎉</div>
+        <div class="overlay-title">关卡通过！</div>
+        <div class="overlay-subtitle">${level.desc}<br>恭喜！你成功花光了 ¥${formatNum(level.target)}</div>
+        <div class="overlay-stats">
+          <div class="overlay-stat">
+            <div class="overlay-stat-val">${formatTimeShort(timeUsed)}</div>
+            <div class="overlay-stat-lbl">本关用时</div>
+          </div>
+          <div class="overlay-stat">
+            <div class="overlay-stat-val">¥${formatNum(state.accumulatedSpent)}</div>
+            <div class="overlay-stat-lbl">累计已花</div>
+          </div>
+          <div class="overlay-stat">
+            <div class="overlay-stat-val">${formatTimeShort(totalSec)}</div>
+            <div class="overlay-stat-lbl">当前总用时</div>
+          </div>
+        </div>
+        <button class="btn" onclick="window._startNextLevel()">▶ 下一关</button>
+      </div>
+    </div>
+  `;
+}
+
+function levelFail() {
+  stopTimer();
+  playFailSound();
+  state.isPlaying = false;
+  state.totalRetries++;
+
+  document.querySelectorAll('.item-card').forEach(c => {
+    c.style.pointerEvents = 'none';
+    c.style.opacity = '0.5';
+  });
+
+  const level = LEVELS[state.currentLevel];
+  overlayContainer.innerHTML = `
+    <div class="overlay">
+      <div class="overlay-card">
+        <div class="overlay-icon">⏰</div>
+        <div class="overlay-title">时间到！</div>
+        <div class="overlay-subtitle">
+          还需花掉 <b style="color:#e74c3c">¥${formatNum(state.remainingAmount)}</b><br>
+          你已经花掉了 ¥${formatNum(level.target - state.remainingAmount)}
+        </div>
+        <button class="btn" onclick="window._retryLevel()">🔄 重新挑战本关</button>
+        <br>
+        <button class="btn btn-outline btn-sm" onclick="window._restartGame()">🏠 重新开始游戏</button>
+      </div>
+    </div>
+  `;
+}
+
+function gameComplete() {
+  stopTimer();
+  bgmStop();
+  playGameWinSound();
+  state.isPlaying = false;
+  const totalSec = (Date.now() - state.gameStartTime) / 1000;
+  spawnConfetti(150);
+
+  overlayContainer.innerHTML = `
+    <div class="overlay victory">
+      <div class="overlay-card">
+        <div class="overlay-icon">🏆</div>
+        <div class="overlay-title">恭喜通关！</div>
+        <div class="overlay-subtitle">
+          你成功在5关中花光了全部 <b>10亿元</b>！<br>
+          真正的西虹市首富就是你！🤑
+        </div>
+        <div class="total-time-display">${formatTimeShort(totalSec)}</div>
+        <div style="font-size:13px;color:rgba(240,192,96,0.6);margin-bottom:16px;">总用时</div>
+        <div class="overlay-stats">
+          <div class="overlay-stat">
+            <div class="overlay-stat-val">${state.totalRetries}</div>
+            <div class="overlay-stat-lbl">失败次数</div>
+          </div>
+          <div class="overlay-stat">
+            <div class="overlay-stat-val">5/5</div>
+            <div class="overlay-stat-lbl">通关关卡</div>
+          </div>
+        </div>
+        <button class="btn" onclick="window._shareResult()">📸 截图分享战绩</button>
+        <br>
+        <button class="btn btn-outline btn-sm" onclick="window._restartGame()">🔄 再来一局</button>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════
+// GLOBAL ACTIONS
+// ═══════════════════════════════════════════
+window._startNextLevel = function() {
+  if (state.currentLevel < LEVELS.length - 1) {
+    startLevel(state.currentLevel + 1);
+  }
+};
+
+window._retryLevel = function() {
+  startLevel(state.currentLevel);
+};
+
+window._restartGame = function() {
+  stopTimer();
+  bgmStop();
+  state.accumulatedSpent = 0;
+  state.gameStartTime = null;
+  state.totalRetries = 0;
+  showStartScreen();
+};
+
+window._shareResult = function() {
+  const totalSec = (Date.now() - state.gameStartTime) / 1000;
+  const text =
+    `🤑 摇身一变西虹市首富 🤑\n` +
+    `🏆 成功花光10亿元！\n` +
+    `⏱ 总用时：${formatTimeShort(totalSec)}\n` +
+    `🔄 失败次数：${state.totalRetries}\n\n` +
+    `来挑战我吧！`;
+
+  if (navigator.share) {
+    navigator.share({ title: '西虹市首富挑战', text }).catch(() => {});
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      const el = document.querySelector('.overlay-subtitle');
+      if (el) {
+        const orig = el.innerHTML;
+        el.innerHTML = '✅ 战绩已复制到剪贴板！去评论区粘贴PK吧！';
+        el.style.color = '#2ecc71';
+        setTimeout(() => { el.innerHTML = orig; el.style.color = ''; }, 2500);
+      }
+    }).catch(() => {});
+  }
+  alert('请截图此页面分享到评论区！\n\n' + text);
+};
+
+// ═══════════════════════════════════════════
+// START SCREEN
+// ═══════════════════════════════════════════
+function showStartScreen() {
+  stopTimer();
+  state.currentLevel = -1;
+  state.isPlaying = false;
+  state.accumulatedSpent = 0;
+  state.gameStartTime = null;
+  state.totalRetries = 0;
+
+  levelBadge.textContent = '准备挑战';
+  targetAmountEl.textContent = '¥--';
+  timeLeftEl.textContent = '--s';
+  remainingAmtEl.textContent = '¥--';
+  timerCard.classList.remove('urgent');
+  timeLeftEl.classList.remove('danger');
+  remainingAmtEl.classList.remove('danger', 'success');
+  progressFill.style.width = '0%';
+  progressText.textContent = '等待开始...';
+  totalProgressFill.style.width = '0%';
+  totalProgressText.textContent = '总进度 0% · 累计已花 ¥0';
+  tipText.textContent = '💡 手速决定成败，快速点击购买商品！';
+  itemGrid.innerHTML = '';
+
+  for (let i = 0; i < GRID_SIZE; i++) {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.style.opacity = '0.3';
+    card.style.pointerEvents = 'none';
+    card.innerHTML = `<div class="item-emoji">❓</div><div class="item-name">???</div><div class="item-price">¥???</div>`;
+    itemGrid.appendChild(card);
+  }
+
+  overlayContainer.innerHTML = `
+    <div class="overlay">
+      <div class="overlay-card">
+        <div class="overlay-icon">🤑</div>
+        <div class="overlay-title">摇身一变西虹市首富</div>
+        <div class="overlay-subtitle">
+          化身王多鱼，挑战限时花光 <b>10亿元</b>！<br>
+          手速与策略的双重考验，是金子总会花光的！<br>
+          比比谁用时最快！
+        </div>
+        <div style="font-size:12px;color:rgba(240,192,96,0.45);margin-bottom:16px;line-height:1.8;text-align:left;padding:0 10px;">
+          📋 <b>规则：</b>每关限时10秒花完目标金额<br>
+          ⏱ 失败重试时间计入总时长<br>
+          🏆 5关目标合计刚好 <b>10亿元</b>
+        </div>
+        <button class="btn" onclick="window._startGame()">💰 开始挑战</button>
+      </div>
+    </div>
+  `;
+}
+
+window._startGame = function() {
+  state.gameStartTime = Date.now();
+  state.accumulatedSpent = 0;
+  state.totalRetries = 0;
+  startBgmIfNeeded();
+  startLevel(0);
+};
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+initBgParticles();
+showStartScreen();
+
+})();
+</script>
+</body>
+</html>
